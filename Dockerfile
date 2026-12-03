@@ -1,6 +1,5 @@
 FROM opensuse/leap:16.0
 ADD . /root
-ADD ~/.claude.json /.claude.json
 RUN zypper addrepo https://download.opensuse.org/repositories/home:hpcoder1/16.0/home:hpcoder1.repo
 RUN zypper --gpg-auto-import-keys refresh
 RUN zypper --non-interactive install -y -l git autoconf automake make ccache clang libomp-devel tcl-devel tk-devel libdb-4_8-devel libtool gsl-devel cairo-devel pango-devel readline-devel gdbm-devel libXss-devel unittest++-devel libxml2-devel libtiff-devel libopenssl-devel soci-devel gtest gmock gzip bzip2 libstdc++6-devel-gcc16 glibc-devel-32bit
@@ -19,7 +18,7 @@ RUN ln -sf /usr/local/lib/node_modules/jest/bin/jest.js /usr/local/bin/jest
 #RUN zypper --non-interactive install unuran
 
 # SciDAVis specific packages
-RUN zypper install -y -l libqt5-qtsvg-devel  libqt5-qtwayland libtirpc-devel muparser-devel python3-devel glu-devel python3-numpy libqt5-linguist-devel
+RUN zypper install -y -l libqt5-qtsvg-devel  libqt5-qtwayland libtirpc-devel muparser-devel python3-devel glu-devel python3-numpy libqt5-linguist-devel libQt5PrintSupport-devel libQt5Xml-devel libQt5OpenGL-devel libQt5Network-devel python313-qt5-devel python313-qt5-sip  libqt5-qttools-devel python3-sip-devel python3-pyqt-builder
 
 # LaTeX
 RUN zypper --non-interactive install -y -l  texlive-collection-latex latex2html texlive-epstopdf-bin texlive-pstricks lyx
@@ -45,6 +44,7 @@ RUN pip3 install git+https://github.com/linkchecker/linkchecker.git
 RUN npm install -g @anthropic-ai/claude-code
 ENV CLAUDE_PERMISSION_MODE=bypassPermissions
 ENV CLAUDE_PERMISSION_PROMPTS=none
+COPY .claude.json /.claude.json
 
 # Install emscripten
 RUN bash /root/setup-emscripten.sh

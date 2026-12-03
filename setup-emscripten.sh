@@ -1,4 +1,6 @@
 set -e
+cd /
+
 # install emscripten
 git clone https://github.com/emscripten-core/emsdk.git
 pushd emsdk
@@ -7,14 +9,20 @@ pushd emsdk
 . /emsdk/emsdk_env.sh
 popd
 
-pushd /tmp
+cd /root
+
+# gsl
+pushd gsl
+autoreconf -i
+emconfigure ./configure --prefix=/usr/emscripten --disable-shared
+emmake make -j4
+emmake make install
+popd
+
 # boost 
 pushd boost
 ./bootstrap.sh
-./b2 --prefix=/usr/emscripten -j4 --without-python toolset=emscripten stage
-mkdir -p /usr/emscripten/lib /usr/emscripten/include
-cp -r stage/lib /usr/emscripten
-cp -r boost /usr/emscripten/include
+./b2 --prefix=/usr/emscripten -j4 --without-python toolset=emscripten install
 popd
 
 # soci
@@ -30,15 +38,6 @@ emmake make -j4
 emmake make install
 popd
 
-# gsl
-pushd gsl
-autoreconf -i
-emconfigure ./configure --prefix=/usr/emscripten --disable-shared
-emmake make -j4
-emmake make install
-popd
-
 # emsdk directory needs to be writeable by everybody
 chmod -R a+w /emsdk
 
-popd
