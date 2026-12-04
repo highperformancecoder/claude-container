@@ -1,8 +1,12 @@
 FROM opensuse/leap:16.0
+ARG gitUserName
+ARG gitEmail
+ENV GIT_AUTHOR_NAME=$gitUserName
+ENV GIT_AUTHOR_EMAIL=$gitEmail
 ADD . /root
 RUN zypper addrepo https://download.opensuse.org/repositories/home:hpcoder1/16.0/home:hpcoder1.repo
 RUN zypper --gpg-auto-import-keys refresh
-RUN zypper --non-interactive install -y -l git autoconf automake make ccache clang libomp-devel tcl-devel tk-devel libdb-4_8-devel libtool gsl-devel cairo-devel pango-devel readline-devel gdbm-devel libXss-devel unittest++-devel libxml2-devel libtiff-devel libopenssl-devel soci-devel gtest gmock gzip bzip2 libstdc++6-devel-gcc16 glibc-devel-32bit
+RUN zypper --non-interactive install -y -l git autoconf automake make ccache clang libomp-devel tcl-devel tk-devel libdb-4_8-devel libtool gsl-devel cairo-devel pango-devel readline-devel gdbm-devel libXss-devel unittest++-devel libxml2-devel libtiff-devel libopenssl-devel soci-devel gtest gmock gzip bzip2 libstdc++6-devel-gcc16 glibc-devel-32bit gcovr
 # Boost
 RUN zypper --non-interactive install -y -l libboost_headers-devel libboost_thread-devel libboost_date_time-devel libboost_filesystem-devel libboost_program_options-devel libboost_regex-devel libboost_system-devel libboost_python3-devel
 
