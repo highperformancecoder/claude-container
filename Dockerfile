@@ -12,10 +12,6 @@ RUN zypper addrepo https://download.opensuse.org/repositories/home:hpcoder1/16.0
 RUN zypper --gpg-auto-import-keys refresh
 RUN zypper --non-interactive install -y -l git autoconf automake make ccache clang libomp-devel tcl-devel tk-devel libdb-4_8-devel libtool gsl-devel cairo-devel pango-devel readline-devel gdbm-devel libXss-devel unittest++-devel libxml2-devel libtiff-devel libopenssl-devel soci-devel gtest gmock gzip bzip2 glibc-devel-32bit gcovr
 
-# add standard headers for all installed gcc versions for clang support
-RUN zypper -n install $(rpm -qa --qf '%{NAME}\n' 'gcc[0-9]*' | grep -E '^gcc[0-9]+$' | sed 's/^gcc/libstdc++6-devel-gcc/')
-
-
 # Boost
 RUN zypper --non-interactive install -y -l libboost_headers-devel libboost_thread-devel libboost_date_time-devel libboost_filesystem-devel libboost_program_options-devel libboost_regex-devel libboost_system-devel libboost_python3-devel
 
@@ -61,6 +57,9 @@ COPY .claude.json /.claude.json
 
 # Install emscripten
 RUN bash /root/setup-emscripten.sh
+
+# add standard headers for all installed gcc versions for clang support
+RUN zypper -n install $(rpm -qa --qf '%{NAME}\n' 'gcc[0-9]*' | grep -E '^gcc[0-9]+$' | sed 's/^gcc/libstdc++6-devel-gcc/')
 
 # clean up
 RUN rm -rf /root/* /tmp/*
